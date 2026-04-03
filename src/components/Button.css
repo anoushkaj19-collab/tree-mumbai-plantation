@@ -1,0 +1,57 @@
+/* Button component styles */
+.btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-white);
+  min-width: 120px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Primary button - purple gradient */
+.btn-primary {
+  background: var(--gradient-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7a8ff0 0%, #8a5fb8 100%);
+}
+
+/* Secondary button - pink gradient */
+.btn-secondary {
+  background: var(--gradient-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffa5f0 0%, #ff6b7d 100%);
+}
+
+/* Success button - blue gradient */
+.btn-success {
+  background: var(--gradient-success);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6bb5ff 0%, #1affff 100%);
+}

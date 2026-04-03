@@ -1,0 +1,32 @@
+# Deploy to Firebase Hosting when you push to main.
+# Setup:
+# 1. Create a GitHub repo and push this project.
+# 2. In Firebase Console: Project settings → Service accounts → Generate new private key.
+# 3. In GitHub: Settings → Secrets and variables → Actions → New repository secret:
+#    Name: FIREBASE_SERVICE_ACCOUNT
+#    Value: paste the full JSON of the service account.
+# 4. Add secret FIREBASE_PROJECT_ID with your Firebase project id (same as in .env VITE_FIREBASE_PROJECT_ID).
+
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
+          channelId: live

@@ -1,0 +1,28 @@
+How to put this project on GitHub
+=================================
+
+1) Install Git (if you do not have it)
+   - Download: https://git-scm.com/download/win
+   - Or install "GitHub Desktop": https://desktop.github.com/
+     (GitHub Desktop can create the repo and push without using the terminal.)
+
+2) Create an empty repository on GitHub
+   - https://github.com/new
+   - Name the repo, leave "Add README" unchecked if you already have files locally.
+   - Copy the HTTPS URL, e.g. https://github.com/yourname/your-repo.git
+
+3) From this project folder, in PowerShell or Git Bash:
+
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/yourname/your-repo.git
+   git push -u origin main
+
+4) Secrets for Firebase Hosting deploy (optional)
+   - GitHub repo → Settings → Secrets and variables → Actions
+   - Add FIREBASE_SERVICE_ACCOUNT (JSON from Firebase → Project settings → Service accounts)
+   - Add FIREBASE_PROJECT_ID (your Firebase project id)
+
+Do not commit .env — it is listed in .gitignore.

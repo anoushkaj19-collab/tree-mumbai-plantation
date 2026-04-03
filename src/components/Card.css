@@ -1,0 +1,41 @@
+/* Card component styles */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* Card with gradient background */
+.card-gradient {
+  background: var(--gradient-primary);
+  color: var(--color-white);
+}
+
+/* Card for stats */
+.card-stat {
+  text-align: center;
+  padding: var(--spacing-lg);
+}
+
+.card-stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--gradient-nature);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: var(--spacing-xs);
+}
+
+.card-stat-label {
+  font-size: 1.1rem;
+  color: var(--color-gray);
+  font-weight: 500;
+}

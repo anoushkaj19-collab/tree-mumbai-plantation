@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /registrations/{regId} {
+      allow read: if true;
+      // created_at uses serverTimestamp() and is not validated in rules
+      allow create: if request.resource.data.event_id is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && (
+          (request.resource.data.email is string && request.resource.data.email.size() > 0)
+          || (request.resource.data.phone is string && request.resource.data.phone.size() > 0)
+        );
+      allow update, delete: if false;
+    }
+    match /gallery/{itemId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

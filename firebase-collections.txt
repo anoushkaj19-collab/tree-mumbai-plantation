@@ -1,0 +1,17 @@
+Firestore collections this app expects (create in Firebase Console → Firestore):
+
+events (documents)
+  title (string), subtitle (string, optional), description (string, optional)
+  date (string "YYYY-MM-DD" for sorting), time (string), location (string)
+  poster_url (string, optional)
+
+registrations (documents)
+  event_id (string, matches an events document id)
+  name (string), email (string or null), phone (string or null)
+  created_at (timestamp) — written automatically by the app
+
+gallery (documents)
+  event_id (string, optional), url (string), thumbnail_url (string, optional)
+  type ("image" | "video"), caption (string, optional), created_at (timestamp)
+
+Indexes: single-field on events.date and gallery.created_at are usually auto-created when you first query.

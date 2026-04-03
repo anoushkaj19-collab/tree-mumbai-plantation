@@ -1,0 +1,188 @@
+/* Impact page styles */
+.impact {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.impact-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.impact-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.impact-subtitle {
+  font-size: 1.2rem;
+  color: var(--color-gray);
+}
+
+/* Impact stats section */
+.impact-stats {
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-card-large {
+  text-align: center;
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  background: var(--gradient-nature);
+  color: var(--color-white);
+}
+
+.stat-number-large {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label-large {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.stat-description {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Upcoming drives section */
+.upcoming-drives-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.drives-list {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.drive-card {
+  transition: all 0.3s;
+}
+
+.drive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.drive-card-content {
+  padding: var(--spacing-md);
+}
+
+.drive-card-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-black);
+}
+
+.drive-card-details {
+  margin-bottom: var(--spacing-sm);
+}
+
+.drive-card-date,
+.drive-card-time,
+.drive-card-location {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-gray);
+  font-size: 0.95rem;
+}
+
+.drive-card-description {
+  margin: var(--spacing-sm) 0;
+  color: var(--color-gray-dark);
+  line-height: 1.6;
+}
+
+/* Impact message section */
+.impact-message {
+  margin-bottom: var(--spacing-xl);
+}
+
+.impact-message-card {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+}
+
+.impact-message-card h2 {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.impact-message-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.95;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-gray);
+}
+
+/* Loading state */
+.impact-loading {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .impact-title {
+    font-size: 2rem;
+  }
+  
+  .stat-number-large {
+    font-size: 3rem;
+  }
+  
+  .stat-label-large {
+    font-size: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .impact-message-card h2 {
+    font-size: 2rem;
+  }
+}
